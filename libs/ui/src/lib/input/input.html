@@ -1,0 +1,12 @@
+<label class="field">
+  @if (label()) {
+    <span class="field__label">{{ label() }}</span>
+  }
+  <input
+    class="field__control"
+    [attr.type]="type()"
+    [attr.placeholder]="placeholder() || null"
+    [attr.autocomplete]="autocomplete() || null"
+    [disabled]="disabled()"
+  />
+</label>
