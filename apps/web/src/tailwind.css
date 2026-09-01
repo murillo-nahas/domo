@@ -1,0 +1,30 @@
+@import 'tailwindcss' source('./app');
+
+@source '../../../libs/ui/src';
+
+@theme {
+  --font-sans: var(--domo-font);
+
+  --color-bg: var(--domo-bg);
+  --color-sidebar: var(--domo-sidebar);
+  --color-surface: var(--domo-surface);
+  --color-surface-muted: var(--domo-surface-muted);
+  --color-ink: var(--domo-text);
+  --color-muted: var(--domo-text-muted);
+  --color-border: var(--domo-border);
+  --color-track: var(--domo-track);
+  --color-accent: var(--domo-accent);
+  --color-accent-hover: var(--domo-accent-hover);
+  --color-accent-soft: var(--domo-accent-soft);
+  --color-success: var(--domo-success);
+  --color-success-soft: var(--domo-success-soft);
+  --color-danger: var(--domo-danger);
+  --color-danger-soft: var(--domo-danger-soft);
+
+  --radius-sm: var(--domo-radius-sm);
+  --radius-md: var(--domo-radius-md);
+  --radius-lg: var(--domo-radius-lg);
+  --radius-xl: var(--domo-radius-xl);
+
+  --shadow-button: var(--domo-shadow-button);
+}
