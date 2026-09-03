@@ -12,7 +12,7 @@ Prioritize:
 1. **Security**: Vulnerabilities, injection risks, auth/authz issues
 2. **Performance**: N+1 queries, inefficient algorithms, memory leaks
 3. **Architecture**: Design patterns, separation of concerns, maintainability
-4. **Database**: Prisma usage, query optimization, transaction handling
+4. **Database**: Supabase queries, RLS, and money columns
 
 ## Review Checklist
 
@@ -24,7 +24,7 @@ Review Progress:
 - [ ] Performance: Identify bottlenecks
 - [ ] Architecture: Verify design patterns
 - [ ] Code Organization: Check spacing and structure
-- [ ] Database: Review queries and Prisma usage
+- [ ] Database: Review queries and Supabase usage
 ```
 
 ### Security
@@ -42,12 +42,10 @@ Check for:
 
 Look for:
 
-- **N+1 queries**: Missing `include`/`select` in Prisma
-- **Large data fetches**: Queries without pagination
-- **Memory leaks**: Event listeners, subscriptions, intervals
-- **Blocking operations**: Sync operations in async context
+- **N+1 queries**: missing `.select()` / batched fetches in Supabase
+- **Large data fetches**: queries without pagination
+- **Memory leaks**: event listeners, subscriptions, intervals
 - **Inefficient algorithms**: O(n²) loops where O(n) possible
-- **Angular change detection**: Untracked side effects, unnecessary dirty checks, missing `OnPush` / signal inputs on new components
 
 ### Architecture
 
@@ -58,7 +56,7 @@ Verify:
 - **DRY**: No duplicated logic
 - **Error handling**: Proper exceptions, logging
 - **Type safety**: No `any`, proper return types
-- **Nx boundaries**: Angular must not import `PrismaClient` or Nest modules; share types via `@domo/api-interfaces` only
+- **Client boundaries**: no service-role key in the browser; data access through `src/lib/supabase.ts`
 
 ### Code Organization
 
@@ -76,7 +74,7 @@ Enforce consistent spacing and visual structure:
 const user = await this.userService.findOne(id);
 const settings = await this.settingsService.get(user.companyId);
 if (!settings.enabled) {
-    throw new BadRequestException('Feature disabled');
+  throw new BadRequestException('Feature disabled');
 }
 return this.processUser(user, settings);
 ```
@@ -88,23 +86,21 @@ const user = await this.userService.findOne(id);
 const settings = await this.settingsService.get(user.companyId);
 
 if (!settings.enabled) {
-    throw new BadRequestException('Feature disabled');
+  throw new BadRequestException('Feature disabled');
 }
 
 return this.processUser(user, settings);
 ```
 
-### Database (Prisma)
+### Database (Supabase)
 
 Review:
 
-- **Query efficiency**: Use `select` to limit fields, `include` for relations
-- **Transactions**: Use `$transaction` for atomic operations
-- **Indexing**: Check if queries need new indexes
-- **Raw queries**: Avoid unless necessary, parameterize if used
-- **Connection pooling**: Ensure proper client usage
-- **Looped Queries**: Avoid queries inside loops when possible
-- **Money columns**: Store amounts as integer cents, never `Float` / `Decimal` used as JS number
+- **Query efficiency**: Use `.select()` to limit fields
+- **RLS**: tables must not be world-readable via the anon key
+- **Service role**: never in the Vite client
+- **Looped queries**: avoid queries inside loops when possible
+- **Money columns**: store amounts as integer cents, never JS floats
 
 ## Feedback Format
 
@@ -153,14 +149,14 @@ await prisma.$queryRaw\`SELECT * FROM accounts WHERE id = \${id}\`;
 Fetching related data in loop:
 \`\`\`typescript
 for (const account of accounts) {
-  account.transactions = await prisma.transaction.findMany({ where: { accountId: account.id } });
+account.transactions = await prisma.transaction.findMany({ where: { accountId: account.id } });
 }
 \`\`\`
 
 **Fix**: Use single query with `include`:
 \`\`\`typescript
 const accounts = await prisma.account.findMany({
-  include: { transactions: true }
+include: { transactions: true }
 });
 \`\`\`
 
@@ -230,19 +226,19 @@ Then immediately call AskQuestion:
 
 ```typescript
 AskQuestion({
-    title: 'Code Review Findings - Select Issues to Fix',
-    questions: [
-        {
-            id: 'issues-to-fix',
-            prompt: 'Which issues should I fix automatically?',
-            allow_multiple: true,
-            options: [
-                { id: 'issue-1', label: '🔴 Critical: [Brief description] - [File:Line]' },
-                { id: 'issue-2', label: '🟡 Warning: [Brief description] - [File:Line]' },
-                { id: 'issue-3', label: '🟢 Suggestion: [Brief description] - [File:Line]' }
-            ]
-        }
-    ]
+  title: 'Code Review Findings - Select Issues to Fix',
+  questions: [
+    {
+      id: 'issues-to-fix',
+      prompt: 'Which issues should I fix automatically?',
+      allow_multiple: true,
+      options: [
+        { id: 'issue-1', label: '🔴 Critical: [Brief description] - [File:Line]' },
+        { id: 'issue-2', label: '🟡 Warning: [Brief description] - [File:Line]' },
+        { id: 'issue-3', label: '🟢 Suggestion: [Brief description] - [File:Line]' },
+      ],
+    },
+  ],
 });
 ```
 
@@ -257,33 +253,21 @@ AskQuestion({
 
 ## Common Patterns in This Codebase
 
-### NestJS Controllers
+### React
 
-- Keep thin: delegate to services
-- Use DTOs from `@domo/api-interfaces` for shared shapes; keep class-validator DTOs on the API when runtime validation is needed
-- Return types must be explicit
+- Pages live in `src/pages` and stay presentational at first
+- Share the client from `src/lib/supabase.ts` — do not create clients in components
+- Prefer function components and explicit props types
 
-### Services
+### Supabase
 
-- Business logic lives here
-- No direct HTTP concerns
-- Inject dependencies via constructor
-
-### Angular
-
-- New components are standalone, `OnPush`, signal `input()` / `output()`
-- UI primitives live in `@domo/ui`; pages compose them from `apps/web`
-- Never import `@prisma/client` or Nest code into `apps/web` or `libs/ui`
-
-### Prisma Queries
-
-- Always use `select` to limit fields
-- Use `include` for relations (avoid separate queries)
-- Wrap multi-statement operations in `$transaction`
-- Prefer `$queryRaw` tagged templates over `$queryRawUnsafe`
+- Use the anon key in the browser only (`VITE_SUPABASE_*`)
+- Never put the service role key in Vite env
+- Treat the client as untrusted: Row Level Security is the real backend
+- Select only the columns you need
 
 ### Error Handling
 
-- Throw `HttpException` or custom exceptions
-- Log errors before throwing
-- Include context in error messages
+- Surface query errors in the UI
+- Do not swallow `error` from Supabase responses
+- Never commit `.env` or keys

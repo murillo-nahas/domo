@@ -50,11 +50,11 @@ Analyze the changes and group them by:
 - Deleted files + cleanup of their references → same commit
 - Config/tooling changes → their own commit, separate from app code
 
-**Nx project heuristics:**
+**Project heuristics:**
 
-- `apps/web` and `libs/ui` together only when the app change exists solely to consume a new UI primitive
-- `apps/api` and `libs/api-interfaces` together when the DTO and its first consumer land in the same change
-- Root Nx/tooling (`nx.json`, `package.json`, `tsconfig.base.json`) → own `chore` / `build` commit unless the file exists only to register the new project
+- `src/pages` changes for one route stay in that page's commit
+- `src/lib/supabase.ts` with the first screen that uses it
+- Vite/Tailwind/tooling (`vite.config.ts`, `package.json`) → own `chore` / `build` commit unless the file exists only to register the new feature
 
 ### Step 4: Present the plan
 
@@ -118,20 +118,20 @@ If Prettier or `--fix` rewrites a file, keep it in the same commit it already be
 For each commit in order:
 
 1. Stage only the files for that commit:
-    ```bash
-    git add path/to/file1 path/to/file2
-    ```
+   ```bash
+   git add path/to/file1 path/to/file2
+   ```
 2. Verify the index matches the plan:
-    ```bash
-    git diff --cached --stat
-    ```
+   ```bash
+   git diff --cached --stat
+   ```
 3. Commit with the agreed Conventional Commit message:
-    ```bash
-    git commit -m "$(cat <<'EOF'
-    <type>(<scope>): <summary>
-    EOF
-    )"
-    ```
+   ```bash
+   git commit -m "$(cat <<'EOF'
+   <type>(<scope>): <summary>
+   EOF
+   )"
+   ```
 4. Confirm it succeeded with `git log -1 --oneline` before moving to the next.
 
 After all commits, run `git log --oneline -10` and show the user the final result.
@@ -163,20 +163,19 @@ Omit `(<scope>)` when the change is workspace-wide.
 
 ### Scopes
 
-Use the Nx project or area touched:
+Use the area touched:
 
-- `web` — Angular app (`apps/web`)
-- `api` — NestJS app (`apps/api`)
-- `ui` — design system (`libs/ui`)
-- `api-interfaces` — shared DTOs (`libs/api-interfaces`)
+- `pages` — route screens (`src/pages`)
+- `supabase` — client or data access (`src/lib/supabase.ts`)
+- omit scope for Vite, Tailwind, or repo-wide tooling
 
 ### Summary
 
 After the type and optional scope, write a short, lowercase imperative sentence (no trailing period):
 
 ```
-feat(ui): add button and card primitives
-fix(api): return health status from root route
+feat(pages): add blank finance routes
+feat(supabase): add browser client from env keys
 chore: add split-commits and code-review skills
 ```
 
