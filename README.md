@@ -1,18 +1,18 @@
 # Domo
 
-Nx monorepo for a personal finance app.
+Personal finance app. React + Vite + Supabase.
 
-```
-apps/api              NestJS API
-apps/web              Angular 22 app
-libs/api-interfaces   Shared DTOs
-libs/ui               Design system
-```
-
-## Serve
+## Setup
 
 ```sh
-npx nx serve web
+cp .env.example .env
 ```
 
-Angular runs at [http://localhost:4200](http://localhost:4200) and proxies `/api` to the Nest app on port 3000.
+Create a project at [supabase.com](https://supabase.com), then put the project URL and anon key in `.env`.
+
+```sh
+npm install
+npm run dev
+```
+
+App: [http://localhost:5173](http://localhost:5173)
