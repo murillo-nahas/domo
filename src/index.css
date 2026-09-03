@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--domo-font);
+
+  --color-bg: var(--domo-bg);
+  --color-sidebar: var(--domo-sidebar);
+  --color-surface: var(--domo-surface);
+  --color-surface-muted: var(--domo-surface-muted);
+  --color-ink: var(--domo-text);
+  --color-muted: var(--domo-text-muted);
+  --color-border: var(--domo-border);
+  --color-track: var(--domo-track);
+  --color-accent: var(--domo-accent);
+  --color-accent-hover: var(--domo-accent-hover);
+  --color-accent-soft: var(--domo-accent-soft);
+  --color-success: var(--domo-success);
+  --color-success-soft: var(--domo-success-soft);
+  --color-danger: var(--domo-danger);
+  --color-danger-soft: var(--domo-danger-soft);
+
+  --radius-sm: var(--domo-radius-sm);
+  --radius-md: var(--domo-radius-md);
+  --radius-lg: var(--domo-radius-lg);
+  --radius-xl: var(--domo-radius-xl);
+
+  --shadow-button: var(--domo-shadow-button);
+}
+
+:root {
+  --domo-font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --domo-bg: #f5f6f8;
+  --domo-sidebar: #ffffff;
+  --domo-surface: #ffffff;
+  --domo-surface-muted: #f7f8fa;
+  --domo-text: #101216;
+  --domo-text-muted: #7b8391;
+  --domo-border: #ebedf1;
+  --domo-track: #f0f2f5;
+  --domo-accent: #1b5cff;
+  --domo-accent-hover: #0b3fd4;
+  --domo-accent-soft: #eaf0ff;
+  --domo-success: #17a45c;
+  --domo-success-soft: #e8f7ef;
+  --domo-danger: #e04347;
+  --domo-danger-soft: #fdeded;
+
+  --domo-radius-sm: 0.625rem;
+  --domo-radius-md: 0.875rem;
+  --domo-radius-lg: 1.25rem;
+  --domo-radius-xl: 1.5rem;
+
+  --domo-shadow-button: 0 10px 24px -10px rgb(27 92 255 / 55%);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --domo-bg: #0a0c0f;
+  --domo-sidebar: #12151a;
+  --domo-surface: #14181d;
+  --domo-surface-muted: #191d24;
+  --domo-text: #f2f4f8;
+  --domo-text-muted: #96a0ae;
+  --domo-border: #232931;
+  --domo-track: #1b2026;
+  --domo-accent: #4a80ff;
+  --domo-accent-hover: #2c62ff;
+  --domo-accent-soft: #16223d;
+  --domo-success: #34c47c;
+  --domo-success-soft: #10261b;
+  --domo-danger: #ff6b6f;
+  --domo-danger-soft: #2a1417;
+
+  --domo-shadow-button: 0 10px 24px -10px rgb(44 98 255 / 50%);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--domo-bg);
+  color: var(--domo-text);
+  font-family: var(--domo-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
