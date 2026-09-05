@@ -8,5 +8,10 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
 
 export const supabase: SupabaseClient<Database> | undefined =
   supabaseUrl && supabaseKey
-    ? createClient<Database>(supabaseUrl, supabaseKey)
+    ? createClient<Database>(supabaseUrl, supabaseKey, {
+        auth: {
+          detectSessionInUrl: true,
+          flowType: 'pkce',
+        },
+      })
     : undefined;
