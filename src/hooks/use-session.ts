@@ -1,8 +1,15 @@
 import { createContext, useContext } from 'react';
 
+export type SessionUser = {
+  name: string;
+  email: string;
+  avatarUrl?: string;
+};
+
 export type SessionValue = {
   ready: boolean;
   authed: boolean;
+  user?: SessionUser;
 };
 
 export const SessionContext = createContext<SessionValue | undefined>(
