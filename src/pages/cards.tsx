@@ -1,7 +1,9 @@
+import { PageHeader } from '../components/page-header';
+
 export function Cards() {
   return (
     <main>
-      <h1>Cards</h1>
+      <PageHeader title="Cartões" description="Faturas do ciclo atual" />
     </main>
   );
 }

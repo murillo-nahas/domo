@@ -1,15 +1,9 @@
-import { isSupabaseConfigured } from '../lib/supabase';
+import { PageHeader } from '../components/page-header';
 
 export function Home() {
   return (
     <main>
-      <h1>Home</h1>
-      <p>
-        Supabase:{' '}
-        {isSupabaseConfigured
-          ? 'keys loaded from .env'
-          : 'not configured — copy .env.example to .env'}
-      </p>
+      <PageHeader title="Visão geral" description="Como o mês está fechando" />
     </main>
   );
 }

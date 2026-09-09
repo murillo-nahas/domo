@@ -1,7 +1,12 @@
+import { PageHeader } from '../components/page-header';
+
 export function Savings() {
   return (
     <main>
-      <h1>Savings</h1>
+      <PageHeader
+        title="Aportes e reserva"
+        description="Quanto você guardou no ano"
+      />
     </main>
   );
 }
