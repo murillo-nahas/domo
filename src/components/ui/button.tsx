@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 type ButtonProps = {
   children: ReactNode;
   type?: 'button' | 'submit';
-  variant?: 'primary' | 'outline' | 'soft' | 'secondary';
+  variant?: 'primary' | 'outline' | 'soft' | 'secondary' | 'danger';
   disabled?: boolean;
   loading?: boolean;
   onClick?: () => void;
@@ -17,6 +17,8 @@ const variants = {
   soft: 'h-10 w-auto rounded-full bg-accent-soft px-5 text-accent hover:bg-accent-soft/80',
   secondary:
     'h-10 w-auto rounded-full border border-border bg-surface-muted px-5 text-ink hover:bg-track',
+  danger:
+    'h-12 w-full rounded-md bg-danger-soft text-danger hover:bg-danger-soft/80',
 } as const;
 
 export function Button({

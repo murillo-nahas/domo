@@ -116,5 +116,21 @@ export async function signInWithGoogle(redirectTo?: string) {
   return {};
 }
 
+export async function signOut() {
+  if (!supabase) {
+    return { error: 'Supabase não está configurado.' };
+  }
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    return { error: mapAuthError(error.message) };
+  }
+
+  clearAppPath();
+
+  return {};
+}
+
 export { fieldErrors, loginSchema, registerSchema } from './schema';
 export type { LoginInput, RegisterInput } from './schema';
