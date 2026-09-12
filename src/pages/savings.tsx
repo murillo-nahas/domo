@@ -116,11 +116,11 @@ export function Savings() {
       ) : (
         <div className="mt-8 flex flex-col gap-5">
           <div className="grid items-start gap-5 lg:grid-cols-3">
-            <section className="rounded-xl bg-accent p-6 text-white">
+            <section className="rounded-xl bg-accent p-4 text-white sm:p-6">
               <h2 className="text-sm font-medium text-white/80">
                 Reserva de emergência
               </h2>
-              <p className="mt-3 text-3xl font-extrabold tracking-tight">
+              <p className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 R$ {formatBRL(reserveCents)}
               </p>
               <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/25">
@@ -135,7 +135,7 @@ export function Savings() {
                   : `${progressPercent}% da meta de R$ ${formatBRL(goalCents)}`}
               </p>
             </section>
-            <section className="rounded-xl border-2 border-accent bg-surface p-6">
+            <section className="rounded-xl border-2 border-accent bg-surface p-4 sm:p-6">
               <h2 className="text-sm font-medium text-muted">
                 Meta da reserva
               </h2>
@@ -147,7 +147,7 @@ export function Savings() {
                   minCents={0}
                   disabled={pending}
                   label="Meta da reserva"
-                  className="h-11 min-w-36 rounded-full bg-surface-muted px-4 text-right text-lg font-extrabold text-ink outline-none focus:ring-1 focus:ring-accent"
+                  className="h-11 min-w-0 w-full max-w-48 rounded-full bg-surface-muted px-4 text-right text-lg font-extrabold text-ink outline-none focus:ring-1 focus:ring-accent"
                   onCommit={saveGoal}
                 />
               </div>
@@ -155,11 +155,11 @@ export function Savings() {
                 Edite aqui para recalcular tudo
               </p>
             </section>
-            <section className="rounded-xl border border-border bg-surface p-6">
+            <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
               <h2 className="text-sm font-medium text-muted">
                 Média por mês aportado
               </h2>
-              <p className="mt-3 text-3xl font-extrabold tracking-tight">
+              <p className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 R$ {formatBRL(averageCents)}
               </p>
               <p className="mt-3 text-sm text-muted">
@@ -168,9 +168,9 @@ export function Savings() {
                   : `Faltam R$ ${formatBRL(missingCents)} para a meta`}
               </p>
             </section>
-            <section className="rounded-xl border border-border bg-surface p-6">
+            <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
               <h2 className="text-sm font-medium text-muted">No ritmo atual</h2>
-              <p className="mt-3 text-3xl font-extrabold tracking-tight text-success">
+              <p className="mt-3 text-2xl font-extrabold tracking-tight text-success sm:text-3xl">
                 {paceMonths === undefined
                   ? '—'
                   : paceMonths === 1
@@ -182,8 +182,8 @@ export function Savings() {
               </p>
             </section>
           </div>
-          <section className="rounded-xl border border-border bg-surface p-6">
-            <div className="flex items-start justify-between gap-4">
+          <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <h2 className="text-base font-semibold text-muted">
                 Aportes por mês
               </h2>
@@ -196,7 +196,7 @@ export function Savings() {
                 label="Aportes por mês"
               />
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 xl:grid-cols-9">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 xl:grid-cols-9">
               {firstRow.map((month) => (
                 <MonthField
                   key={month}
@@ -208,7 +208,7 @@ export function Savings() {
                 />
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6 xl:grid-cols-9">
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 xl:grid-cols-9">
               {secondRow.map((month) => (
                 <MonthField
                   key={month}

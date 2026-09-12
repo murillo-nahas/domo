@@ -362,8 +362,8 @@ function RecurringCard({
   onRemove: (item: RecurringItem) => void;
 }) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <div className="flex items-start justify-between gap-4">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-muted">{title}</h2>
           {subtitle ? (
@@ -381,7 +381,7 @@ function RecurringCard({
           return (
             <li
               key={item.id}
-              className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+              className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">
@@ -393,27 +393,34 @@ function RecurringCard({
                   </span>
                 ) : undefined}
               </span>
-              <AmountInput
-                key={`${item.id}-${item.monthlyCents}`}
-                cents={item.monthlyCents}
-                disabled={busy}
-                onCommit={(cents) => onAmount(item.id, cents)}
-              />
-              <button
-                type="button"
-                aria-label={`Remover ${item.name}`}
-                disabled={busy}
-                onClick={() => onRemove(item)}
-                className="cursor-pointer p-1 text-muted hover:text-ink disabled:cursor-not-allowed"
-              >
-                <X className="size-4" />
-              </button>
+              <div className="flex items-center justify-end gap-2">
+                <AmountInput
+                  key={`${item.id}-${item.monthlyCents}`}
+                  cents={item.monthlyCents}
+                  disabled={busy}
+                  onCommit={(cents) => onAmount(item.id, cents)}
+                />
+                <button
+                  type="button"
+                  aria-label={`Remover ${item.name}`}
+                  disabled={busy}
+                  onClick={() => onRemove(item)}
+                  className="cursor-pointer p-1 text-muted hover:text-ink disabled:cursor-not-allowed"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
             </li>
           );
         })}
       </ul>
       <div className="mt-5">
-        <Button variant="soft" disabled={busy} onClick={onAdd}>
+        <Button
+          variant="soft"
+          disabled={busy}
+          onClick={onAdd}
+          className="w-full sm:w-auto"
+        >
           {addLabel}
         </Button>
       </div>

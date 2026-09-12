@@ -23,7 +23,7 @@ import {
 import { updateProfileMoney, type ProfileMoney } from '../lib/profile';
 
 const pillAmount =
-  'h-10 w-32 rounded-full bg-surface-muted px-3 text-right text-sm font-semibold text-ink outline-none focus:ring-1 focus:ring-accent';
+  'h-10 w-full max-w-32 rounded-full bg-surface-muted px-3 text-right text-sm font-semibold text-ink outline-none focus:ring-1 focus:ring-accent';
 
 export function Home() {
   const [data, setData] = useState<OverviewData>();
@@ -161,11 +161,11 @@ function NetMonth({ totals }: { totals: OverviewTotals }) {
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-surface lg:grid lg:grid-cols-2">
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h2 className="text-sm font-medium text-muted">Saldo líquido do mês</h2>
-        <p className="mt-3 text-3xl font-extrabold tracking-tight">
+        <p className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
           R$ {formatBRL(totals.netCents)}
-          <span className="ml-2 text-base font-semibold text-muted">
+          <span className="mt-1 block text-base font-semibold text-muted sm:mt-0 sm:ml-2 sm:inline">
             / {formatBRL(totals.salaryCents)}
           </span>
         </p>
@@ -181,7 +181,7 @@ function NetMonth({ totals }: { totals: OverviewTotals }) {
             : `${totals.committedPercent}% do salário comprometido`}
         </p>
       </div>
-      <div className="bg-accent p-6 text-white">
+      <div className="bg-accent p-4 text-white sm:p-6">
         <div className="flex items-center gap-2 text-sm font-medium text-white/80">
           <span className="size-2 rounded-full bg-white" />
           Leitura do mês
@@ -235,8 +235,8 @@ function CardsPreview({
   const preview = cards.slice(0, 2);
 
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <div className="flex items-start justify-between gap-4">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <h2 className="text-base font-semibold text-muted">
           Faturas dos cartões
         </h2>
@@ -298,8 +298,8 @@ function EndingInstallments({
   const preview = endingInstallments(items);
 
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <h2 className="text-base font-semibold text-muted">
           Parcelas terminando primeiro
         </h2>
@@ -356,7 +356,7 @@ function FinanceSummary({
   ) => Promise<boolean>;
 }) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
       <h2 className="text-base font-semibold text-muted">Resumo financeiro</h2>
       <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
         <SummaryRow label="Salário atual">
@@ -441,7 +441,7 @@ function SalaryDistribution({ totals }: { totals: OverviewTotals }) {
     salary > 0 ? Math.max(100 - cardsShare - pixShare - fixedShare, 0) : 0;
 
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
       <h2 className="text-base font-semibold text-muted">
         Distribuição do salário
       </h2>
@@ -512,7 +512,9 @@ function StatChip({
         : 'bg-surface-muted';
 
   return (
-    <div className={`min-w-36 rounded-xl px-4 py-3 ${toneClass}`}>
+    <div
+      className={`min-w-0 flex-1 rounded-xl px-4 py-3 sm:min-w-36 sm:flex-none ${toneClass}`}
+    >
       <p className="text-xs text-muted">{label}</p>
       <p className="mt-1 text-sm font-extrabold">{value}</p>
     </div>
@@ -552,12 +554,12 @@ function YearIncome({
   const total = income.reduce((sum, item) => sum + item.amountCents, 0);
 
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <div className="flex items-start justify-between gap-4">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <h2 className="text-base font-semibold text-muted">
           Recebimentos no ano
         </h2>
-        <p className="text-right text-sm text-muted">
+        <p className="text-sm text-muted sm:text-right">
           Total recebido{' '}
           <span className="text-xl font-extrabold tracking-tight text-ink">
             R$ {formatBRL(total)}
@@ -567,7 +569,7 @@ function YearIncome({
       <div className="mt-6">
         <YearIncomeChart values={income.map((item) => item.amountCents)} />
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 xl:grid-cols-9">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 xl:grid-cols-9">
         {income.slice(0, 9).map((item) => (
           <YearIncomeMonth
             key={item.month}
@@ -578,7 +580,7 @@ function YearIncome({
           />
         ))}
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6 xl:grid-cols-9">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 xl:grid-cols-9">
         {income.slice(9).map((item) => (
           <YearIncomeMonth
             key={item.month}

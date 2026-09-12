@@ -219,7 +219,7 @@ export function Installments() {
               value={`R$ ${formatBRL(chargedOnCard)}`}
             />
           </div>
-          <section className="mt-5 overflow-x-auto rounded-xl border border-border bg-surface p-6">
+          <section className="mt-5 rounded-xl border border-border bg-surface p-4 sm:p-6">
             <h2 className="text-base font-semibold text-muted">
               Parcelas em aberto
             </h2>
@@ -228,61 +228,24 @@ export function Installments() {
                 Nenhuma parcela em aberto.
               </p>
             ) : (
-              <table className="mt-6 w-full min-w-[52rem] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-border text-xs font-semibold tracking-wide text-muted">
-                    <th className="pb-3 font-semibold">Descrição</th>
-                    <th className="pb-3 font-semibold">Parcela</th>
-                    <th className="pb-3 font-semibold">Progresso</th>
-                    <th className="w-40 pb-3 pr-10 text-right font-semibold">
-                      Saldo devedor
-                    </th>
-                    <th className="w-36 pb-3 pl-2 font-semibold">Termina</th>
-                    <th className="w-8 pb-3">
-                      <span className="sr-only">Remover</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
+              <>
+                <ul className="mt-6 divide-y divide-border md:hidden">
                   {items.map((item) => (
-                    <tr key={item.id}>
-                      <td className="py-3 pr-4">
-                        <div className="flex items-center gap-2">
-                          <span className="truncate text-sm font-medium">
+                    <li
+                      key={item.id}
+                      className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">
                             {item.name}
-                          </span>
-                          <span className="shrink-0 rounded-full bg-surface-muted px-2 py-0.5 text-xs text-muted">
-                            {item.charge === 'card' ? 'cartão' : 'pix'}
-                          </span>
+                          </p>
+                          <p className="mt-1 text-xs text-muted">
+                            {item.charge === 'card' ? 'cartão' : 'pix'} ·{' '}
+                            {item.currentInstallment} de{' '}
+                            {item.totalInstallments} · {installmentEndsOn(item)}
+                          </p>
                         </div>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <AmountInput
-                          key={`${item.id}-${item.installmentCents}`}
-                          cents={item.installmentCents}
-                          disabled={pending}
-                          label={`Parcela de ${item.name}`}
-                          onCommit={(cents) => handleAmount(item.id, cents)}
-                        />
-                      </td>
-                      <td className="py-3 pr-6">
-                        <p className="text-sm">
-                          {item.currentInstallment} de {item.totalInstallments}
-                        </p>
-                        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-track">
-                          <div
-                            className="h-full rounded-full bg-accent"
-                            style={{ width: `${progressPercent(item)}%` }}
-                          />
-                        </div>
-                      </td>
-                      <td className="py-3 pr-10 text-right text-sm font-semibold whitespace-nowrap text-danger">
-                        R$ {formatBRL(remainingBalance(item))}
-                      </td>
-                      <td className="py-3 pl-2 pr-4 text-sm whitespace-nowrap text-muted">
-                        {installmentEndsOn(item)}
-                      </td>
-                      <td className="py-3">
                         <button
                           type="button"
                           aria-label={`Remover ${item.name}`}
@@ -292,11 +255,103 @@ export function Installments() {
                         >
                           <X className="size-4" />
                         </button>
-                      </td>
-                    </tr>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <AmountInput
+                          key={`${item.id}-${item.installmentCents}`}
+                          cents={item.installmentCents}
+                          disabled={pending}
+                          label={`Parcela de ${item.name}`}
+                          onCommit={(cents) => handleAmount(item.id, cents)}
+                        />
+                        <p className="text-sm font-semibold text-danger">
+                          R$ {formatBRL(remainingBalance(item))}
+                        </p>
+                      </div>
+                      <div className="h-1 overflow-hidden rounded-full bg-track">
+                        <div
+                          className="h-full rounded-full bg-accent"
+                          style={{ width: `${progressPercent(item)}%` }}
+                        />
+                      </div>
+                    </li>
                   ))}
-                </tbody>
-              </table>
+                </ul>
+                <div className="mt-6 hidden overflow-x-auto md:block">
+                  <table className="w-full min-w-[52rem] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-border text-xs font-semibold tracking-wide text-muted">
+                        <th className="pb-3 font-semibold">Descrição</th>
+                        <th className="pb-3 font-semibold">Parcela</th>
+                        <th className="pb-3 font-semibold">Progresso</th>
+                        <th className="w-40 pb-3 pr-10 text-right font-semibold">
+                          Saldo devedor
+                        </th>
+                        <th className="w-36 pb-3 pl-2 font-semibold">
+                          Termina
+                        </th>
+                        <th className="w-8 pb-3">
+                          <span className="sr-only">Remover</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {items.map((item) => (
+                        <tr key={item.id}>
+                          <td className="py-3 pr-4">
+                            <div className="flex items-center gap-2">
+                              <span className="truncate text-sm font-medium">
+                                {item.name}
+                              </span>
+                              <span className="shrink-0 rounded-full bg-surface-muted px-2 py-0.5 text-xs text-muted">
+                                {item.charge === 'card' ? 'cartão' : 'pix'}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="py-3 pr-4">
+                            <AmountInput
+                              key={`${item.id}-${item.installmentCents}`}
+                              cents={item.installmentCents}
+                              disabled={pending}
+                              label={`Parcela de ${item.name}`}
+                              onCommit={(cents) => handleAmount(item.id, cents)}
+                            />
+                          </td>
+                          <td className="py-3 pr-6">
+                            <p className="text-sm">
+                              {item.currentInstallment} de{' '}
+                              {item.totalInstallments}
+                            </p>
+                            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-track">
+                              <div
+                                className="h-full rounded-full bg-accent"
+                                style={{ width: `${progressPercent(item)}%` }}
+                              />
+                            </div>
+                          </td>
+                          <td className="py-3 pr-10 text-right text-sm font-semibold whitespace-nowrap text-danger">
+                            R$ {formatBRL(remainingBalance(item))}
+                          </td>
+                          <td className="py-3 pl-2 pr-4 text-sm whitespace-nowrap text-muted">
+                            {installmentEndsOn(item)}
+                          </td>
+                          <td className="py-3">
+                            <button
+                              type="button"
+                              aria-label={`Remover ${item.name}`}
+                              disabled={pending}
+                              onClick={() => setRemoveItem(item)}
+                              className="cursor-pointer p-1 text-muted hover:text-ink disabled:cursor-not-allowed"
+                            >
+                              <X className="size-4" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         </>
@@ -463,7 +518,7 @@ function SummaryCard({
   danger?: boolean;
 }) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
+    <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
       <h2 className="text-sm font-medium text-muted">{label}</h2>
       <p
         className={`mt-3 text-2xl font-extrabold tracking-tight ${danger ? 'text-danger' : ''}`}

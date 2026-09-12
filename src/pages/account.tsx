@@ -110,7 +110,7 @@ export function Account() {
     <main>
       <PageHeader title="Conta" description="Seus dados de acesso" />
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
-        <section className="rounded-lg border border-border bg-surface p-6">
+        <section className="rounded-lg border border-border bg-surface p-4 sm:p-6">
           <div className="flex items-center gap-4">
             <UserAvatar name={name} avatarUrl={user?.avatarUrl} size="lg" />
             <div className="min-w-0">
@@ -169,7 +169,7 @@ export function Account() {
             </Button>
           </div>
         </section>
-        <section className="rounded-lg border border-border bg-surface p-6">
+        <section className="rounded-lg border border-border bg-surface p-4 sm:p-6">
           <h2 className="text-base font-extrabold tracking-tight">
             Resumo da conta
           </h2>

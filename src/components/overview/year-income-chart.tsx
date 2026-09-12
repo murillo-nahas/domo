@@ -164,7 +164,7 @@ export function YearIncomeChart({
   }, []);
 
   return (
-    <div ref={frame} className="relative h-52">
+    <div ref={frame} className="relative h-40 sm:h-52">
       {width > 0 ? (
         <svg
           width={width}

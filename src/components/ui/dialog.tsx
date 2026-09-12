@@ -41,7 +41,7 @@ export function Dialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center sm:px-4">
       <button
         type="button"
         aria-label="Fechar"
@@ -52,7 +52,7 @@ export function Dialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="dialog-title"
-        className="relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6"
+        className="relative z-10 max-h-[90dvh] w-full overflow-y-auto rounded-t-xl border border-border bg-surface p-5 sm:max-w-md sm:rounded-xl sm:p-6"
       >
         <div className="flex items-start gap-3">
           {icon}

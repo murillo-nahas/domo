@@ -185,8 +185,8 @@ export function Cards() {
         <p className="mt-8 text-sm text-muted">Carregando…</p>
       ) : (
         <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)]">
-          <section className="rounded-xl border border-border bg-surface p-6">
-            <div className="flex items-start justify-between gap-4">
+          <section className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <h2 className="text-base font-semibold text-muted">
                 Faturas dos cartões
               </h2>
@@ -201,40 +201,44 @@ export function Cards() {
                 {cards.map((card) => (
                   <li
                     key={card.id}
-                    className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+                    className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
-                      {cardInitials(card.name)}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                      {card.name}
-                    </span>
-                    <span className="w-10 text-right text-sm text-muted">
-                      {shareOfTotal(card.invoiceCents, invoiceTotal)}%
-                    </span>
-                    <AmountInput
-                      key={`${card.id}-${card.invoiceCents}`}
-                      cents={card.invoiceCents}
-                      minCents={0}
-                      disabled={pending}
-                      label={`Fatura de ${card.name}`}
-                      onCommit={(cents) => handleInvoice(card.id, cents)}
-                    />
-                    <button
-                      type="button"
-                      aria-label={`Remover ${card.name}`}
-                      disabled={pending}
-                      onClick={() => setRemoveCard(card)}
-                      className="cursor-pointer p-1 text-muted hover:text-ink disabled:cursor-not-allowed"
-                    >
-                      <X className="size-4" />
-                    </button>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
+                        {cardInitials(card.name)}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        {card.name}
+                      </span>
+                      <span className="w-10 text-right text-sm text-muted">
+                        {shareOfTotal(card.invoiceCents, invoiceTotal)}%
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-end gap-2">
+                      <AmountInput
+                        key={`${card.id}-${card.invoiceCents}`}
+                        cents={card.invoiceCents}
+                        minCents={0}
+                        disabled={pending}
+                        label={`Fatura de ${card.name}`}
+                        onCommit={(cents) => handleInvoice(card.id, cents)}
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remover ${card.name}`}
+                        disabled={pending}
+                        onClick={() => setRemoveCard(card)}
+                        className="cursor-pointer p-1 text-muted hover:text-ink disabled:cursor-not-allowed"
+                      >
+                        <X className="size-4" />
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
             )}
           </section>
-          <section className="rounded-xl bg-accent p-6 text-white">
+          <section className="rounded-xl bg-accent p-4 text-white sm:p-6">
             <h2 className="text-sm font-medium text-white/80">
               Peso das faturas no salário
             </h2>
