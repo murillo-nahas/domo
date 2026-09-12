@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { assertOwnCard } from './cards';
 import { addMonths, formatMonthYear } from './dates';
 import type { ChargeKind } from './database.types';
+import { notifyFinanceChanged } from './finance-events';
 import { supabase } from './supabase';
 
 export type { ChargeKind };
@@ -164,6 +165,8 @@ export async function createInstallment(input: {
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -186,6 +189,8 @@ export async function updateInstallmentAmount(
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -199,6 +204,8 @@ export async function deleteInstallment(id: string) {
   if (error) {
     return { error: error.message };
   }
+
+  notifyFinanceChanged();
 
   return {};
 }

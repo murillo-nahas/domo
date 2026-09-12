@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { assertOwnCard } from './cards';
 import type { RecurringKind } from './database.types';
+import { notifyFinanceChanged } from './finance-events';
 import { supabase } from './supabase';
 
 export type RecurringItem = {
@@ -118,6 +119,8 @@ export async function createRecurring(
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -137,6 +140,8 @@ export async function updateRecurringAmount(id: string, monthlyCents: number) {
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -153,6 +158,8 @@ export async function deleteRecurring(id: string) {
   if (error) {
     return { error: error.message };
   }
+
+  notifyFinanceChanged();
 
   return {};
 }

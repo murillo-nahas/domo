@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { notifyFinanceChanged } from './finance-events';
 import { supabase } from './supabase';
 
 export type Card = {
@@ -97,6 +98,8 @@ export async function createCard(name: string, invoiceCents: number) {
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -116,6 +119,8 @@ export async function updateCardInvoice(id: string, invoiceCents: number) {
     return { error: error.message };
   }
 
+  notifyFinanceChanged();
+
   return { data: mapRow(data) };
 }
 
@@ -129,6 +134,8 @@ export async function deleteCard(id: string) {
   if (error) {
     return { error: error.message };
   }
+
+  notifyFinanceChanged();
 
   return {};
 }

@@ -150,3 +150,32 @@ export async function loadOverview() {
     } satisfies OverviewData,
   };
 }
+
+export async function loadMonthLeftover() {
+  const [profile, cards, installments, recurring] = await Promise.all([
+    getProfileMoney(),
+    listCards(),
+    listInstallments(),
+    listRecurring(),
+  ]);
+
+  const leftoverError =
+    profile.error ?? cards.error ?? installments.error ?? recurring.error;
+
+  if (leftoverError) {
+    return { error: leftoverError };
+  }
+
+  const totals = computeOverview(
+    {
+      salaryCents: profile.data?.salaryCents ?? 0,
+      reserveCents: 0,
+      reserveGoalCents: 0,
+    },
+    cards.data ?? [],
+    installments.data ?? [],
+    recurring.data ?? [],
+  );
+
+  return { data: totals.netCents };
+}

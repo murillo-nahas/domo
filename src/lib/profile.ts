@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { notifyFinanceChanged } from './finance-events';
 import { supabase } from './supabase';
 
 export type ProfileMoney = {
@@ -110,6 +111,10 @@ export async function updateProfileMoney(
 
   if (error) {
     return { error: error.message };
+  }
+
+  if (patch.salaryCents !== undefined) {
+    notifyFinanceChanged();
   }
 
   return { data: mapMoney(data) };
